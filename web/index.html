@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d3733">
+  <title>Station Operations Model</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/"}}
+  </script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand" href="/" aria-label="Station Operations Model home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>STATION</strong><small>OPERATIONS MODEL</small></span>
+      </a>
+      <div class="rail-caption">MODEL VIEWS</div>
+      <nav class="main-nav" id="main-nav" aria-label="Simulation views">
+        <button class="nav-item is-active" data-page="queue"><span class="nav-index">01</span><span>Incident queue</span></button>
+        <button class="nav-item" data-page="inventory"><span class="nav-index">02</span><span>Supply inventory</span></button>
+        <button class="nav-item" data-page="validation"><span class="nav-index">03</span><span>Model validation</span></button>
+        <button class="nav-item" data-page="floor"><span class="nav-index">04</span><span>Live station</span></button>
+      </nav>
+      <div class="rail-bottom">
+        <span class="status-light" aria-hidden="true"></span>
+        <span><small>ENGINE STATUS</small><strong id="engine-status">Connecting</strong></span>
+        <span class="version-tag">v1.0</span>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">CENTRAL STATION <span>/</span> DISCRETE-EVENT STUDY</div>
+          <h1 id="page-title">Incident queue</h1>
+        </div>
+        <div class="top-actions">
+          <span class="run-stamp" id="run-stamp">Waiting for model</span>
+          <button class="button button-quiet" id="download-json" disabled>Download JSON</button>
+          <button class="button button-quiet" id="download-csv" disabled>Download events CSV</button>
+        </div>
+      </header>
+      <div id="page-content" aria-live="polite">
+        <div class="loading-state"><span class="loading-mark"></span><span>Preparing the station model</span></div>
+      </div>
+      <footer class="page-footer">
+        <span>FIFO · M/M/c · periodic-review inventory</span>
+        <span>All queue rates are per hour; displayed waits are minutes.</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
